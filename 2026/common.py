@@ -1,10 +1,12 @@
 from pathlib import Path
 
-
-def read_input(day:int):
-    input_path = Path(__file__).with_name(f'day{day:02}.txt')
+def read_file(name: str):
+    input_path = Path(__file__).with_name(name)
     with open(input_path, 'r') as f:
         return [line.strip() for line in f.readlines()]
+
+def read_input(day:int):
+    return read_file(f'day{day:02}.txt')
 
 def parse_input(lines):
     return [int(line) for line in lines]
