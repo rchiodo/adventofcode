@@ -34,11 +34,12 @@ def find_min_pattern(line: str) -> str:
 
 def main():
     contents = read_input(4)
+    # Concat the entire file into a single line.
+    single_line = "".join(contents)
     total_instr = 0
-    for line in contents:
-        min_pattern = find_min_pattern(line)
-        print(min_pattern)
-        total_instr += len(min_pattern)
+    min_pattern = find_min_pattern(single_line)
+    print(min_pattern)
+    total_instr += len(min_pattern)
     print(total_instr)
 
 if __name__ == "__main__":
